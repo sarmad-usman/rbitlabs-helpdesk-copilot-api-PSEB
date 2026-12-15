@@ -1,0 +1,18 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- D:\Assignment-09_OrbitLabs_Support_Agent_V2\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Assignment-09_OrbitLabs_Support_Agent_V2
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_api.py::test_health_and_readiness PASSED                      [ 12%]
+tests/test_api.py::test_missing_api_key_is_rejected PASSED               [ 25%]
+tests/test_api.py::test_create_and_list_question PASSED                  [ 37%]
+tests/test_api.py::test_reader_cannot_create_question PASSED             [ 50%]
+tests/test_api.py::test_invalid_login PASSED                             [ 62%]
+tests/test_api.py::test_report_idempotency PASSED                        [ 75%]
+tests/test_api.py::test_validation_error PASSED                          [ 87%]
+tests/test_api.py::test_rate_limit_returns_429 PASSED                    [100%]
+
+============================== 8 passed in 7.88s ==============================

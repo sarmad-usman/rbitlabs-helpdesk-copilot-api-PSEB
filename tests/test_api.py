@@ -48,7 +48,9 @@ def test_validation_error(client):
 
 def test_rate_limit_returns_429(client, monkeypatch):
     from app.config import settings
-    import app.main as m; [v.clear() for v in vars(m).values() if isinstance(v, dict)]; monkeypatch.setattr(settings, "rate_limit_per_minute", 1)
+    from app.ratelimit import limiter
+    limiter.reset()
+    monkeypatch.setattr(settings, "rate_limit_per_minute", 1)
     first = client.get("/v1/questions", headers={"X-API-Key": "orbit-dev-key"})
     second = client.get("/v1/questions", headers={"X-API-Key": "orbit-dev-key"})
     assert first.status_code in (401, 200)
